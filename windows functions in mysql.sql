@@ -18,6 +18,10 @@ VALUES('Bob',2016,100),
       ('John',2017,150),
       ('John',2018,250);
 
+INSERT INTO sales(sales_employee,fiscal_year,sale)
+VALUES('John',2019,600);
+
+
 SELECT * FROM sales;
 
 select fiscal_year,sum(sale)
@@ -48,3 +52,14 @@ from sales;
 select fiscal_year,sales_employee,sale,
 ROW_NUMBER() over(order by sale)
 from sales;
+
+select fiscal_year,sum(sale) from sales group by fiscal_year order by fiscal_year;
+
+select fiscal_year, sum(sale) over(order by fiscal_year )
+from sales;
+
+-- LEAD() & LAG()
+select LoanID,CustomerID,LoanAmount,
+LEAD(LoanAmount) over(order by LoanAmount desc) as 'Next_Loan_Amount',
+LAG(LoanAmount) over(order by LoanAmount desc) as 'Previous_Loan_Amount'
+from loans;
